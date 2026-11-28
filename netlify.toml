@@ -1,0 +1,14 @@
+# Netlify build settings for this portfolio.
+# `npm run build` prerenders the site, and the static files land in dist/client.
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page site: send every path to the prerendered page.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
